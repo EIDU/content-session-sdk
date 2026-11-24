@@ -17,3 +17,5 @@ dependencyResolutionManagement {
 rootProject.name = "content-session-sdk"
 
 include(":library")
+include(":test-tool")
+include(":demo-app")
