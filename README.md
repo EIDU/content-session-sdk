@@ -263,7 +263,7 @@ KET classrooms have several devices, and a learner won't always use the same one
    }
    ```
 
-3. **A state that merges itself.** Choose a state you can combine in any order, and merge every record you receive. For example, "which books has the learner read" as a bit string, combined with a bitwise OR, or "highest level per skill", combined by taking the higher value.
+3. **A state that merges itself.** Choose a state you can combine in any order, and merge every record you receive. For example, "which books has the learner read" as a bit string, combined with a bitwise OR, or "highest level per skill", combined by taking the higher value. The [demo app](demo-app/) works this way, and shows how to offer "start over" when records can't be deleted.
 
 **Examples**
 
@@ -349,7 +349,31 @@ On every build, Trellis checks on a KET device that your app:
 
 ## Testing your integration
 
-A test tool that launches your app like the school app does, and checks the result it gets back, is coming to this repository. Until then, you can launch your session activity yourself from a test or a small helper app:
+Each [release](../../releases) has two apps for testing, next to the `.aar`:
+
+- **Trellis Session Tester**, the provider test tool, `content-session-test-tool-<version>.apk`. It launches your app the way the school app does, and tells you what's wrong with what comes back.
+- **The demo app**, `content-session-demo-app-<version>.apk`: "Count with Twiga", a small counting game that does everything this README describes. Its source is in [`demo-app/`](demo-app/), as a working sample.
+
+Install them with `adb install -r <file>.apk`, or open the file on the device. A newer version installs over an older one and keeps its data.
+
+**Using the test tool**
+
+1. Install your app and the test tool on the same device. The test tool lists every installed app that declares the session launch, with any problem in its manifest entry.
+2. Pick your app, a test learner, a grade, the remaining time and the inactivity timeout. Short times, such as 1 minute and 30 seconds, make `TimeUp` and `TimeoutInactivity` quick to try.
+3. Tap **Launch**. Your app opens as it would from the school app.
+4. When your app returns, the test tool shows every value it got back, with the size of each against its limit, and its findings:
+   - **Error:** the school app can't launch your app, or would change or drop part of the result.
+   - **Warning:** the school app keeps the result as received, but it breaks a rule or will cause trouble.
+   - **Near limit:** within the limits, but close.
+
+   Tap a finding to see what it means and how to fix it.
+5. The progress record your app returned is sent at the next launch for the same test learner, as the school app does.
+
+**Several devices.** Each test learner has records on two simulated devices and a simulated school server. A record written on Device A reaches Device B only after A and then B have synced, with each device's Sync button. Use this to check that your app copes with missing, late and merged records.
+
+**What the test tool can't check.** Working offline, no sign-in, the exit control, the back button and ending on inactivity. Try these by hand; the test tool's help screen has the list, the same as [Rules for your app](#rules-for-your-app).
+
+**From your own tests.** You can also launch your session activity yourself, for example from an instrumented test:
 
 ```kotlin
 val request = RunContentSessionRequest.of(

@@ -7,22 +7,32 @@ This file is for Trellis developers maintaining the SDK. The [README](README.md)
 | Folder | What it holds |
 | --- | --- |
 | `library/` | The session launch library that providers, the school app, the test tool and the demo app use. |
-| `test-tool/` | The provider test tool (not built yet). |
-| `demo-app/` | Our demo session app (not built yet). |
+| `test-tool/` | The provider test tool, Trellis Session Tester: an app that launches a learning app's content session like the school app does and explains what comes back. |
+| `demo-app/` | Our demo session app, "Count with Twiga": a sample learning app that providers read, and that we test the test tool against. |
+| `signing/` | The debug keystore every APK is signed with (see [Signing](#signing)). |
 
 ## Building and testing
 
 You need JDK 21 and the Android SDK (with `sdk.dir` in `local.properties`, or `ANDROID_HOME` set).
 
 ```sh
-./gradlew check              # lint, formatting and JVM tests
+./gradlew check              # lint, formatting and JVM tests, for the library and both apps
 ./gradlew connectedCheck     # instrumented tests; needs a device or emulator
 ./gradlew spotlessApply      # formats the Java code (Google Java Format, AOSP style)
+./gradlew :test-tool:installDebug :demo-app:installDebug   # puts both apps on a device
 ```
 
-CI runs `check` and the instrumented tests on API 21 and 34 for every pull request and every push to `main`.
+CI runs `check` and the instrumented tests on API 21 and 34 for every pull request and every push to `main`. It also builds both apps' release APKs and keeps them as the run's `apks` artifact, so a pull request can be tried on a device.
+
+Both apps use the library from source (`project(":library")`), so they always match it.
 
 Tests that need a real `Intent`, `Bundle` or `Parcel` are instrumented tests in `library/src/androidTest`, because those classes are stubs on the JVM.
+
+## Signing
+
+Every build of both apps, local, CI or release, is signed with `signing/debug.keystore` (password `android`, alias `androiddebugkey`). Android only installs an update over an app signed with the same key, and CI would otherwise make a new debug key on every run, so providers would have to uninstall before each update.
+
+The key isn't a secret: it only proves that two APKs come from this repo, and the apps are test tools. Don't use it for anything else, and don't replace it, or providers can't update the apps they have.
 
 ## Rules that keep the contract stable
 
@@ -36,7 +46,7 @@ Tests that need a real `Intent`, `Bundle` or `Parcel` are instrumented tests in 
 
 The library isn't published to Maven Central or any other package registry. A release is a GitHub release in this repository with the library file attached.
 
-1. Add a section for the new version to `CHANGELOG.md`, headed `## [x.y.z] - YYYY-MM-DD` with the release date, and merge it to `main`. Use the same date in the spec page's "Changes" section.
+1. In `CHANGELOG.md`, turn the `## [Unreleased]` section into the new version's, headed `## [x.y.z] - YYYY-MM-DD` with the release date, and merge it to `main`. Use the same date in the spec page's "Changes" section.
 2. Wait for CI to pass on that commit on `main`, then tag it and push the tag:
 
    ```sh
@@ -44,7 +54,9 @@ The library isn't published to Maven Central or any other package registry. A re
    git push origin 0.1.0
    ```
 
-3. The `Release` workflow stops if the tagged commit isn't on `main`, if CI (including the instrumented tests) hasn't passed on it, or if `CHANGELOG.md` has no dated section for the version. Otherwise it runs `check`, builds `content-session-sdk-x.y.z.aar` and `content-session-sdk-x.y.z-sources.jar`, and creates the GitHub release with the changelog section as its notes. Versions starting with `0.` are marked as pre-releases.
+3. The `Release` workflow stops if the tagged commit isn't on `main`, if CI (including the instrumented tests) hasn't passed on it, or if `CHANGELOG.md` has no dated section for the version. Otherwise it runs `check`, builds the release files and creates the GitHub release with the changelog section as its notes. Versions starting with `0.` are marked as pre-releases. The release files are:
+   - `content-session-sdk-x.y.z.aar` and `content-session-sdk-x.y.z-sources.jar`
+   - `content-session-test-tool-x.y.z.apk` and `content-session-demo-app-x.y.z.apk`, with `versionName` x.y.z and `versionCode` x·10000 + y·100 + z
 4. Tell the providers in their Slack channels, and update the version in the spec page if it names one.
 
-To build the release files locally: `./gradlew :library:releaseFiles -PsdkVersion=x.y.z`. They end up in `library/build/release/`.
+To build the release files locally: `./gradlew :library:releaseFiles :test-tool:releaseFiles :demo-app:releaseFiles -PsdkVersion=x.y.z`. They end up in each module's `build/release/`.
