@@ -1,0 +1,12 @@
+{
+  "roundDurationInMs": 20000,
+  "correctToPass": 5,
+  "lessons": [
+    { "id": "lesson-1", "title": "Count to 3", "kind": "count", "max": 3, "pictures": ["mango", "star"] },
+    { "id": "lesson-2", "title": "Count to 5", "kind": "count", "max": 5, "pictures": ["fish", "ball"] },
+    { "id": "lesson-3", "title": "Count to 7", "kind": "count", "max": 7, "pictures": ["banana", "butterfly"] },
+    { "id": "lesson-4", "title": "Count to 10", "kind": "count", "max": 10, "pictures": ["mango", "fish", "star"] },
+    { "id": "lesson-5", "title": "Which has more?", "kind": "more", "max": 7, "pictures": ["ball", "butterfly"] },
+    { "id": "lesson-6", "title": "Add up to 10", "kind": "add", "max": 10, "pictures": ["mango", "banana"] }
+  ]
+}
