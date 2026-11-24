@@ -1,16 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- No permissions: the app works offline and never asks the learner for anything. -->
+
     <application
         android:allowBackup="false"
-        android:label="demo-app"
-        android:theme="@android:style/Theme.Material.Light">
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Twiga">
+
+        <!-- Both screens are landscape only, either way up, like most children's apps. -->
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:screenOrientation="sensorLandscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            The session activity: exactly one activity handles LAUNCH_CONTENT_SESSION. It's
+            exported so the school app can start it, and keeps the standard launch mode and no
+            taskAffinity, so the result reaches the school app. configChanges keeps the session
+            running when the device turns
+            round (sensorLandscape lets it be either way up).
+        -->
+        <activity
+            android:name=".SessionActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="true"
+            android:screenOrientation="sensorLandscape">
+            <intent-filter>
+                <action android:name="com.eidu.integration.LAUNCH_CONTENT_SESSION" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
     </application>

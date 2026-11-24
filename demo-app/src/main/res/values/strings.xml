@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Count with Twiga</string>
+    <string name="twiga">Twiga the giraffe</string>
+    <string name="exit">Exit</string>
+
+    <string name="launcher_title">Hello, I\'m Twiga!</string>
+    <string name="launcher_text">Count with Twiga is a demo learning app. It opens from the Trellis school app or Trellis Session Tester, the provider test tool, for one learner\'s session.</string>
+    <string name="launcher_hint">Open Trellis Session Tester and launch Count with Twiga from there.</string>
+
+    <string name="grade">Grade %1$s</string>
+    <string name="no_grade">No grade</string>
+    <string name="time_left">%1$s left</string>
+
+    <string name="map_all_done">You did every lesson!</string>
+    <string name="play">Play!</string>
+    <string name="play_lesson">Play lesson %1$d</string>
+    <string name="all_done">All done</string>
+    <string name="lesson_passed">Passed</string>
+    <string name="lesson_locked">Locked</string>
+    <string name="start_over">Start over</string>
+    <string name="start_over_title">Start over?</string>
+    <string name="start_over_message">Twiga will take you back to lesson %1$d. Your stars go away.</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="prompt_count">How many %1$s?</string>
+    <string name="prompt_add">How many %1$s altogether?</string>
+    <string name="prompt_more">Which group has more %1$s?</string>
+    <string name="round_time">Time left in this round</string>
+    <string name="round_passed">Great job! Lesson %1$d done!</string>
+    <string name="round_all_done">You did all six lessons!</string>
+    <string name="round_not_passed">Let\'s try again!</string>
+
+    <string name="developer_menu">Developer menu</string>
+    <string name="developer_simulate_problem">Simulate a problem in the next lesson</string>
+    <string name="developer_problem_armed">The next lesson will fail to load and end the session with Error.</string>
+    <string name="developer_show_launch">Show the launch</string>
+    <string name="developer_launch">contentSessionId: %1$s\ngrade: %2$s\nremaining time: %3$d s\ninactivity timeout: %4$d s\nprogress records: %5$d\nprogress now: %6$s</string>
+</resources>

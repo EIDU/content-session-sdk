@@ -59,6 +59,8 @@ dependencies {
     implementation(libs.androidx.annotation)
 
     testImplementation(libs.junit.jupiter)
+    // The real org.json, because android.jar only has stubs on the JVM.
+    testImplementation(libs.org.json)
     testRuntimeOnly(libs.junit.platform.launcher)
 
     androidTestImplementation(libs.androidx.test.runner)

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sky">#FFBEE4FF</color>
+    <color name="sky_top">#FF8FCFF7</color>
+    <color name="grass">#FF99D86C</color>
+    <color name="orange">#FFFF8C42</color>
+    <color name="outline">#FF4A2E18</color>
+    <color name="text">#FF4A2E18</color>
+    <color name="chip">#E6FFFFFF</color>
+    <color name="star">#FFFFD03F</color>
+    <color name="lock">#FF9A9AAE</color>
+</resources>
