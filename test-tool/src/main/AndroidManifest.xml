@@ -1,17 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Lists every installed app that declares the session launch. The test tool isn't
+         distributed through Google Play, so the permission's Play policy doesn't apply. -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <queries>
+        <intent>
+            <action android:name="com.eidu.integration.LAUNCH_CONTENT_SESSION" />
+        </intent>
+    </queries>
 
     <application
         android:allowBackup="false"
-        android:label="test-tool"
-        android:theme="@android:style/Theme.Material.Light">
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.TestTool"
+        tools:ignore="DataExtractionRules">
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.HomeActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ui.AppActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.HomeActivity" />
+        <activity
+            android:name=".ui.ResultActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.HistoryActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.HelpActivity"
+            android:exported="false" />
     </application>
 </manifest>

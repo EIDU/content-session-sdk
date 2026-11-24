@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Debug builds only: a session app that returns whatever result an instrumented test asks
+         for, including broken ones. It lives in the debug source set rather than androidTest
+         because ActivityScenario needs it in the app's own process. Not exported, so only the
+         test tool can start it, and Home leaves the test tool's own package out. -->
+    <application>
+        <activity
+            android:name=".fake.FakeSessionActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.eidu.integration.LAUNCH_CONTENT_SESSION" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
