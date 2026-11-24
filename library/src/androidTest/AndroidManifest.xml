@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- Lets ContentSessionActivitiesTest find a session activity in the test app. -->
+        <activity
+            android:name="com.eidu.integration.host.FakeSessionActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.eidu.integration.LAUNCH_CONTENT_SESSION" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
