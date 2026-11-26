@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.spotless)
+    `maven-publish`
 }
 
 // The release workflow passes the version from the git tag, e.g. -PsdkVersion=0.1.0.
@@ -30,10 +31,15 @@ android {
     }
 
     testOptions { unitTests.all { it.useJUnitPlatform() } }
+
+    publishing { singleVariant("release") { withSourcesJar() } }
 }
 
 dependencies {
     implementation(libs.androidx.annotation)
+    // The library is plain Java. Declaring kotlin-stdlib ourselves stops AGP's built-in Kotlin
+    // from adding it as an api dependency, which the published POM would pass on to every app.
+    compileOnly(kotlin("stdlib"))
 
     testImplementation(libs.junit.jupiter)
     testRuntimeOnly(libs.junit.platform.launcher)
@@ -69,4 +75,49 @@ tasks.register<Copy>("releaseFiles") {
     }
     from(sourcesJar)
     into(layout.buildDirectory.dir("release"))
+}
+
+publishing {
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/EIDU/content-session-sdk")
+            credentials {
+                username = System.getenv("GITHUB_USER")
+                password = System.getenv("GITHUB_TOKEN")
+            }
+        }
+    }
+    publications {
+        create<MavenPublication>("release") {
+            groupId = "com.eidu"
+            artifactId = "content-session-sdk"
+            version = sdkVersion
+
+            afterEvaluate { from(components["release"]) }
+
+            pom {
+                name.set("Content Session SDK")
+                description.set(
+                    "Lets the school app open a learning app for a learner's content session."
+                )
+                url.set("https://github.com/EIDU/content-session-sdk")
+                licenses {
+                    license {
+                        name.set("MIT License")
+                        url.set("https://opensource.org/licenses/MIT")
+                    }
+                }
+            }
+        }
+    }
+}
+
+val versionFromTag = providers.gradleProperty("sdkVersion").isPresent
+
+tasks.withType<PublishToMavenRepository>().configureEach {
+    val canPublish = versionFromTag
+    doFirst {
+        check(canPublish) { "Pass the version to publish, e.g. -PsdkVersion=0.2.0" }
+    }
 }

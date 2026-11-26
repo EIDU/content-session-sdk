@@ -1,8 +1,9 @@
 name: Release
 
 # Pushing a version tag such as 0.2.0 builds the library, the test tool and the demo app, and
-# attaches them to a GitHub release.
-# Nothing is published anywhere else. See RELEASING.md.
+# attaches them to a GitHub release. It also publishes the library to GitHub Packages as
+# com.eidu:content-session-sdk:<version>. Nothing is published anywhere else.
+# See RELEASING.md.
 on:
   push:
     tags:
@@ -11,6 +12,7 @@ on:
 permissions:
   actions: read
   contents: write
+  packages: write
 
 jobs:
   release:
@@ -61,6 +63,12 @@ jobs:
             echo "CHANGELOG.md has no notes for $GITHUB_REF_NAME" >&2
             exit 1
           fi
+
+      - name: Publish the library to GitHub Packages
+        env:
+          GITHUB_USER: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: ./gradlew :library:publish -PsdkVersion="$GITHUB_REF_NAME"
 
       - name: Create the GitHub release
         env:

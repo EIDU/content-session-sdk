@@ -44,7 +44,9 @@ The key isn't a secret: it only proves that two APKs come from this repo, and th
 
 ## Releasing a version
 
-The library isn't published to Maven Central or any other package registry. A release is a GitHub release in this repository with the library file attached.
+A release is a GitHub release in this repository with the library file attached. Providers download the `.aar` from there.
+
+The same release also publishes the library to this repository's GitHub Packages as `com.eidu:content-session-sdk:<version>` for the school app, which takes it from there like its other internal libraries. The package has the release `.aar`, its sources jar, a POM and Gradle module metadata, which list the library's dependency on `androidx.annotation`, so Gradle adds it for the app. Providers keep using the `.aar` from the release.
 
 1. In `CHANGELOG.md`, turn the `## [Unreleased]` section into the new version's, headed `## [x.y.z] - YYYY-MM-DD` with the release date, and merge it to `main`. Use the same date in the spec page's "Changes" section.
 2. Wait for CI to pass on that commit on `main`, then tag it and push the tag:
@@ -54,9 +56,13 @@ The library isn't published to Maven Central or any other package registry. A re
    git push origin 0.1.0
    ```
 
-3. The `Release` workflow stops if the tagged commit isn't on `main`, if CI (including the instrumented tests) hasn't passed on it, or if `CHANGELOG.md` has no dated section for the version. Otherwise it runs `check`, builds the release files and creates the GitHub release with the changelog section as its notes. Versions starting with `0.` are marked as pre-releases. The release files are:
+3. The `Release` workflow stops if the tagged commit isn't on `main`, if CI (including the instrumented tests) hasn't passed on it, or if `CHANGELOG.md` has no dated section for the version. Otherwise it runs `check`, builds the release files, publishes the library to GitHub Packages as `com.eidu:content-session-sdk:x.y.z`, and creates the GitHub release with the changelog section as its notes. Versions starting with `0.` are marked as pre-releases. The release files are:
    - `content-session-sdk-x.y.z.aar` and `content-session-sdk-x.y.z-sources.jar`
    - `content-session-test-tool-x.y.z.apk` and `content-session-demo-app-x.y.z.apk`, with `versionName` x.y.z and `versionCode` x·10000 + y·100 + z
+
+   The version comes from the tag (`-PsdkVersion=x.y.z`) for the GitHub release and the package alike. GitHub Packages doesn't take the same version twice: if the workflow fails after publishing, re-running it fails too, so create the GitHub release by hand (`gh release create`, with the files from `./gradlew :library:releaseFiles :test-tool:releaseFiles :demo-app:releaseFiles -PsdkVersion=x.y.z`), or delete the package version first.
 4. Tell the providers in their Slack channels, and update the version in the spec page if it names one.
 
 To build the release files locally: `./gradlew :library:releaseFiles :test-tool:releaseFiles :demo-app:releaseFiles -PsdkVersion=x.y.z`. They end up in each module's `build/release/`.
+
+To check what the package would contain without publishing it, publish it to a folder: `./gradlew :library:publishToMavenLocal -PsdkVersion=x.y.z -Dmaven.repo.local=$PWD/build/m2`. Without `-Dmaven.repo.local` it goes to `~/.m2`, where an app with `mavenLocal()` in its repositories would pick it up. Only the `Release` workflow publishes to GitHub Packages; the build refuses to publish there without `-PsdkVersion`.
