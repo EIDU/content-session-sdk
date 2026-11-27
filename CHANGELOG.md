@@ -2,7 +2,7 @@
 
 All notable changes to the Content Session SDK. Versions follow [semantic versioning](https://semver.org); while the version is 0.x, a minor version may change the API. Each heading has the release date.
 
-## [Unreleased]
+## [0.2.0] - 2026-11-27
 
 The library's code is unchanged.
 

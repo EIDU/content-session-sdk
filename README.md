@@ -42,7 +42,7 @@ This is separate from the existing unit launch (`com.eidu.integration.LAUNCH_LEA
 
    ```kotlin
    dependencies {
-       implementation(files("libs/content-session-sdk-0.1.0.aar"))
+       implementation(files("libs/content-session-sdk-0.2.0.aar"))
        // A library added as a file doesn't bring its own dependencies. Most AndroidX apps
        // already have this one; add it if yours doesn't.
        implementation("androidx.annotation:annotation:1.9.1")
@@ -53,7 +53,7 @@ This is separate from the existing unit launch (`com.eidu.integration.LAUNCH_LEA
 
    ```groovy
    dependencies {
-       implementation files('libs/content-session-sdk-0.1.0.aar')
+       implementation files('libs/content-session-sdk-0.2.0.aar')
        implementation 'androidx.annotation:annotation:1.9.1'
    }
    ```
